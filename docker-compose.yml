@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: zxy-home-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - db-data:/app/data
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./data/home_tool.db
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:80
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: zxy-home-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db-data:
